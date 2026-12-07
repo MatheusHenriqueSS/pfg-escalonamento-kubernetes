@@ -1,0 +1,15 @@
+== k6 no control-plane ==
+k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)
+frontend em 10.110.23.140
+
+taxa         ok/s    p50(ms)    p95(ms)    p99(ms)     erro%  veredito
+-----------------------------------------------------------------------
+300         299.5          9         13        252      0.00        ok
+350         349.9         11         14         16      0.00        ok
+400         399.8         13         18         20      0.00        ok
+450         232.7        473        902        947      0.00 JOELHO/GERADOR
+500         102.7          0      48801      60000     96.92 SATUROU/GERADOR
+
+  ok/s       taxa efetiva de iteracoes completas
+  GERADOR    o gerador nao sustentou a taxa pedida: o gargalo pode ser ele, nao o cluster
+  JOELHO     p99 saltou mais de 50% em relacao a taxa anterior

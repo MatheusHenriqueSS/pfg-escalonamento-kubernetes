@@ -1,0 +1,185 @@
+bateria grao: 60 rodadas, semente 20261204, inicio 2026-12-04T03:05:12+00:00
+pfg-tlp pronto
+aquecimento: 240 it/s por 120 s
+== [1] pfg-least / calibrada / rep 8  03:07:18
+      makespan=405.22s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.11% -> CUMPRE (limite 1%, limiar 25 ms)
+== [2] pfg-most / super / rep 10  03:21:13
+      makespan=389.86s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.04% -> CUMPRE (limite 1%, limiar 25 ms)
+== [3] pfg-least / super / rep 1  03:35:30
+      makespan=411.80s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.09% -> CUMPRE (limite 1%, limiar 25 ms)
+== [4] pfg-least / super / rep 7  03:48:49
+      makespan=421.53s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.46% -> CUMPRE (limite 1%, limiar 25 ms)
+== [5] pfg-tlp / calibrada / rep 6  04:02:21
+      makespan=426.60s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.19% -> CUMPRE (limite 1%, limiar 25 ms)
+== [6] pfg-most / super / rep 9  04:16:24
+      makespan=391.47s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.07% -> CUMPRE (limite 1%, limiar 25 ms)
+== [7] pfg-most / super / rep 7  04:30:42
+      makespan=394.77s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.09% -> CUMPRE (limite 1%, limiar 25 ms)
+== [8] pfg-tlp / calibrada / rep 9  04:44:13
+      makespan=432.82s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.02% -> CUMPRE (limite 1%, limiar 25 ms)
+== [9] pfg-tlp / super / rep 7  04:58:07
+      makespan=411.98s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.34% -> CUMPRE (limite 1%, limiar 25 ms)
+== [10] pfg-tlp / calibrada / rep 4  05:12:23
+      makespan=412.73s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.06% -> CUMPRE (limite 1%, limiar 25 ms)
+== [11] pfg-least / super / rep 10  05:26:21
+      makespan=414.15s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.09% -> CUMPRE (limite 1%, limiar 25 ms)
+== [12] pfg-least / super / rep 5  05:40:37
+      makespan=416.28s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.25% -> CUMPRE (limite 1%, limiar 25 ms)
+== [13] pfg-least / super / rep 8  05:54:07
+      makespan=419.23s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.12% -> CUMPRE (limite 1%, limiar 25 ms)
+== [14] pfg-most / calibrada / rep 8  06:07:37
+      makespan=397.04s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 6.27% -> VIOLA (limite 1%, limiar 25 ms)
+== [15] pfg-least / calibrada / rep 4  06:21:41
+      makespan=419.17s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.05% -> CUMPRE (limite 1%, limiar 25 ms)
+== [16] pfg-least / super / rep 3  06:35:14
+      makespan=428.06s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.11% -> CUMPRE (limite 1%, limiar 25 ms)
+== [17] pfg-most / calibrada / rep 1  06:49:27
+      makespan=398.56s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 5.51% -> VIOLA (limite 1%, limiar 25 ms)
+== [18] pfg-most / calibrada / rep 7  07:03:18
+      makespan=400.15s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 2.91% -> VIOLA (limite 1%, limiar 25 ms)
+== [19] pfg-tlp / super / rep 1  07:16:51
+      makespan=431.36s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.16% -> CUMPRE (limite 1%, limiar 25 ms)
+== [20] pfg-least / calibrada / rep 3  07:30:37
+      makespan=416.57s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.04% -> CUMPRE (limite 1%, limiar 25 ms)
+== [21] pfg-most / super / rep 1  07:44:54
+      makespan=399.39s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.06% -> CUMPRE (limite 1%, limiar 25 ms)
+== [22] pfg-most / calibrada / rep 9  07:58:57
+      makespan=379.68s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 4.54% -> VIOLA (limite 1%, limiar 25 ms)
+== [23] pfg-tlp / calibrada / rep 3  08:12:52
+      makespan=414.98s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.16% -> CUMPRE (limite 1%, limiar 25 ms)
+== [24] pfg-least / super / rep 6  08:26:27
+      makespan=424.88s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.14% -> CUMPRE (limite 1%, limiar 25 ms)
+== [25] pfg-tlp / super / rep 6  08:40:43
+      makespan=430.33s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.06% -> CUMPRE (limite 1%, limiar 25 ms)
+== [26] pfg-tlp / super / rep 9  08:54:19
+      makespan=442.42s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.07% -> CUMPRE (limite 1%, limiar 25 ms)
+== [27] pfg-least / calibrada / rep 9  09:07:49
+      makespan=436.18s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.05% -> CUMPRE (limite 1%, limiar 25 ms)
+== [28] pfg-least / calibrada / rep 10  09:22:06
+      makespan=416.39s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.07% -> CUMPRE (limite 1%, limiar 25 ms)
+== [29] pfg-least / super / rep 9  09:35:40
+      makespan=421.06s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.05% -> CUMPRE (limite 1%, limiar 25 ms)
+== [30] pfg-most / super / rep 5  09:49:55
+      makespan=409.53s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.09% -> CUMPRE (limite 1%, limiar 25 ms)
+== [31] pfg-tlp / super / rep 2  10:03:29
+      makespan=424.19s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.02% -> CUMPRE (limite 1%, limiar 25 ms)
+== [32] pfg-most / calibrada / rep 6  10:16:49
+      makespan=393.82s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 5.08% -> VIOLA (limite 1%, limiar 25 ms)
+== [33] pfg-most / super / rep 3  10:30:54
+      makespan=395.50s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.05% -> CUMPRE (limite 1%, limiar 25 ms)
+== [34] pfg-most / calibrada / rep 10  10:44:49
+      makespan=401.66s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 3.38% -> VIOLA (limite 1%, limiar 25 ms)
+== [35] pfg-tlp / super / rep 8  10:58:41
+      makespan=430.19s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.07% -> CUMPRE (limite 1%, limiar 25 ms)
+== [36] pfg-most / calibrada / rep 5  11:12:46
+      makespan=398.97s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 3.21% -> VIOLA (limite 1%, limiar 25 ms)
+== [37] pfg-tlp / super / rep 10  11:27:02
+      makespan=428.12s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.11% -> CUMPRE (limite 1%, limiar 25 ms)
+== [38] pfg-tlp / calibrada / rep 5  11:40:57
+      makespan=416.65s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.24% -> CUMPRE (limite 1%, limiar 25 ms)
+== [39] pfg-most / super / rep 8  11:54:59
+      makespan=403.14s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.06% -> CUMPRE (limite 1%, limiar 25 ms)
+== [40] pfg-least / calibrada / rep 5  12:08:59
+      makespan=410.68s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.04% -> CUMPRE (limite 1%, limiar 25 ms)
+== [41] pfg-tlp / calibrada / rep 1  12:22:56
+      makespan=416.07s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.11% -> CUMPRE (limite 1%, limiar 25 ms)
+== [42] pfg-tlp / calibrada / rep 8  12:36:20
+      makespan=420.09s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.35% -> CUMPRE (limite 1%, limiar 25 ms)
+== [43] pfg-least / calibrada / rep 2  12:49:53
+      makespan=416.39s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.05% -> CUMPRE (limite 1%, limiar 25 ms)
+== [44] pfg-most / calibrada / rep 2  13:03:16
+      makespan=397.49s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 4.34% -> VIOLA (limite 1%, limiar 25 ms)
+== [45] pfg-tlp / calibrada / rep 2  13:16:38
+      makespan=417.05s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.15% -> CUMPRE (limite 1%, limiar 25 ms)
+== [46] pfg-tlp / super / rep 4  13:29:57
+      makespan=438.33s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.03% -> CUMPRE (limite 1%, limiar 25 ms)
+== [47] pfg-tlp / super / rep 3  13:44:12
+      makespan=419.13s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.06% -> CUMPRE (limite 1%, limiar 25 ms)
+== [48] pfg-most / calibrada / rep 4  13:57:42
+      makespan=400.56s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 9.09% -> VIOLA (limite 1%, limiar 25 ms)
+== [49] pfg-tlp / super / rep 5  14:11:40
+      makespan=415.27s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.05% -> CUMPRE (limite 1%, limiar 25 ms)
+== [50] pfg-most / super / rep 6  14:25:39
+      makespan=403.48s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.12% -> CUMPRE (limite 1%, limiar 25 ms)
+== [51] pfg-most / super / rep 4  14:39:10
+      makespan=396.69s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.13% -> CUMPRE (limite 1%, limiar 25 ms)
+== [52] pfg-least / calibrada / rep 7  14:52:43
+      makespan=434.87s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.08% -> CUMPRE (limite 1%, limiar 25 ms)
+== [53] pfg-least / super / rep 2  15:06:39
+   PULADA
+== [54] pfg-tlp / calibrada / rep 10  15:14:01
+      makespan=416.13s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.10% -> CUMPRE (limite 1%, limiar 25 ms)
+== [55] pfg-least / super / rep 4  15:27:56
+      makespan=441.62s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.26% -> CUMPRE (limite 1%, limiar 25 ms)
+== [56] pfg-least / calibrada / rep 6  15:42:00
+      makespan=422.66s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.08% -> CUMPRE (limite 1%, limiar 25 ms)
+== [57] pfg-most / calibrada / rep 3  15:56:01
+      makespan=397.30s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 8.12% -> VIOLA (limite 1%, limiar 25 ms)
+== [58] pfg-least / calibrada / rep 1  16:09:33
+      makespan=436.89s  executores em 4 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.07% -> CUMPRE (limite 1%, limiar 25 ms)
+== [59] pfg-most / super / rep 2  16:22:53
+      makespan=404.31s  executores em 2 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.10% -> CUMPRE (limite 1%, limiar 25 ms)
+== [60] pfg-tlp / calibrada / rep 7  16:36:56
+      makespan=412.93s  executores em 3 nos
+      SLO (janela fixa 240s a partir de lote+20s): violacao 0.03% -> CUMPRE (limite 1%, limiar 25 ms)
+fim: 2026-12-04T16:50:50+00:00
+desligando o cluster em 90 s: 2026-12-04T16:50:50+00:00
+Shutdown scheduled for Fri 2026-12-04 16:53:21 UTC, use 'shutdown -c' to cancel.

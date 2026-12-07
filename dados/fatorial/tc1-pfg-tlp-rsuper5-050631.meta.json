@@ -1,0 +1,116 @@
+{
+ "tag": "tc1-pfg-tlp-rsuper5-050631",
+ "ini": 1795669879,
+ "fim": 1795670295,
+ "colocacao_online": {
+  "adservice": "pfg-aws-3",
+  "cartservice": "pfg-aws-5",
+  "checkoutservice": "pfg-aws-3",
+  "currencyservice": "pfg-aws-2",
+  "emailservice": "pfg-aws-4",
+  "frontend": "pfg-aws-4",
+  "paymentservice": "pfg-aws-3",
+  "productcatalogservice": "pfg-aws-3",
+  "recommendationservice": "pfg-aws-2",
+  "redis-cart": "pfg-aws-5",
+  "shippingservice": "pfg-aws-5"
+ },
+ "requisicoes_online_cpu": {
+  "adservice": "200m",
+  "cartservice": "1250m",
+  "checkoutservice": "680m",
+  "currencyservice": "1080m",
+  "emailservice": "210m",
+  "frontend": "2240m",
+  "paymentservice": "120m",
+  "productcatalogservice": "900m",
+  "recommendationservice": "1120m",
+  "redis-cart": "100m",
+  "shippingservice": "260m"
+ },
+ "reinicios_online": 0,
+ "alocavel_cpu": {
+  "pfg-aws-1": "4",
+  "pfg-aws-2": "3600m",
+  "pfg-aws-3": "3600m",
+  "pfg-aws-4": "3600m",
+  "pfg-aws-5": "3600m"
+ },
+ "cpu_no": {
+  "pfg-aws-1": 0.47427,
+  "pfg-aws-2": 2.88527,
+  "pfg-aws-4": 2.1249,
+  "pfg-aws-3": 2.44488,
+  "pfg-aws-5": 2.23434
+ },
+ "steal_no": {
+  "pfg-aws-1": 2e-05,
+  "pfg-aws-2": 5e-05,
+  "pfg-aws-4": 0.0,
+  "pfg-aws-3": 7e-05,
+  "pfg-aws-5": 0.0
+ },
+ "psi_cpu_no": {
+  "pfg-aws-1": 0.02081,
+  "pfg-aws-2": 0.20253,
+  "pfg-aws-4": 0.19385,
+  "pfg-aws-3": 0.20141,
+  "pfg-aws-5": 0.13918
+ },
+ "throttling_pod": {
+  "kube-system/vpa-admission-controller-54bf55d747-8xkhx": 0.0,
+  "kube-system/vpa-updater-7cb955bbdd-wstfx": 0.0,
+  "kube-system/vpa-recommender-785f59768d-cchfh": 0.0,
+  "spark/tc1-pfg-tlp-rsuper5-050631-452671a21643f006-driver": 0.06017,
+  "spark/pfg-lote-95132ba216440677-exec-2": 0.05783,
+  "spark/pfg-lote-95132ba216440677-exec-1": 0.04014,
+  "spark/pfg-lote-95132ba216440677-exec-3": 0.06067
+ },
+ "memoria_pico_mib_servico": {
+  "redis-cart": 24.8,
+  "shippingservice": 9.8,
+  "cartservice": 56.2,
+  "paymentservice": 92.6,
+  "adservice": 136.1,
+  "productcatalogservice": 11.2,
+  "checkoutservice": 11.0,
+  "emailservice": 37.3,
+  "frontend": 26.2,
+  "currencyservice": 219.7,
+  "recommendationservice": 34.3
+ },
+ "memoria_limite_servico": {
+  "adservice": null,
+  "cartservice": null,
+  "checkoutservice": null,
+  "currencyservice": null,
+  "emailservice": null,
+  "frontend": null,
+  "paymentservice": null,
+  "productcatalogservice": null,
+  "recommendationservice": null,
+  "redis-cart": null,
+  "shippingservice": null
+ },
+ "memoria_livre_mib_no": {
+  "pfg-aws-1": 5143,
+  "pfg-aws-2": 5987,
+  "pfg-aws-4": 6967,
+  "pfg-aws-3": 5846,
+  "pfg-aws-5": 5671
+ },
+ "reinicios_motivo": {},
+ "cpu_servico": {
+  "redis-cart": 0.05475,
+  "shippingservice": 0.16322,
+  "cartservice": 0.85717,
+  "paymentservice": 0.08999,
+  "adservice": 0.11763,
+  "productcatalogservice": 0.68086,
+  "checkoutservice": 0.45198,
+  "emailservice": 0.14932,
+  "frontend": 1.61046,
+  "currencyservice": 0.80921,
+  "recommendationservice": 0.75019
+ }
+}

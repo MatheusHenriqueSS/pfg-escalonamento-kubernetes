@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.csv.gz
+.DS_Store
+analise/saida/
+verificacao/verificacao.txt

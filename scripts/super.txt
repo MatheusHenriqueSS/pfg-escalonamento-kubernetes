@@ -1,0 +1,12 @@
+# superdimensionado: calibrada (240 it/s) x 1.2, arredondado para cima em 10m. Total 8.16 CPU
+adservice 200m
+cartservice 1250m
+checkoutservice 680m
+currencyservice 1080m
+emailservice 210m
+frontend 2240m
+paymentservice 120m
+productcatalogservice 900m
+recommendationservice 1120m
+redis-cart 100m
+shippingservice 260m

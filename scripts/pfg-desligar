@@ -1,0 +1,7 @@
+#!/bin/sh
+# Comando forcado da chave pfg-interno nos workers (authorized_keys). So aceita dois pedidos.
+case "$SSH_ORIGINAL_COMMAND" in
+  teste)    echo "ok $(hostname)" ;;
+  desligar) sudo shutdown -h now ;;
+  *)        echo "recusado"; exit 1 ;;
+esac

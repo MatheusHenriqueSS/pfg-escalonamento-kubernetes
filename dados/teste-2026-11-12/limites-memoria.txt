@@ -1,0 +1,12 @@
+adservice               180Mi   300Mi
+cartservice             64Mi    128Mi
+checkoutservice         64Mi    128Mi
+currencyservice         64Mi    128Mi
+emailservice            64Mi    128Mi
+frontend                64Mi    128Mi
+loadgenerator           256Mi   512Mi
+paymentservice          64Mi    128Mi
+productcatalogservice   64Mi    128Mi
+recommendationservice   220Mi   450Mi
+redis-cart              200Mi   256Mi
+shippingservice         64Mi    128Mi

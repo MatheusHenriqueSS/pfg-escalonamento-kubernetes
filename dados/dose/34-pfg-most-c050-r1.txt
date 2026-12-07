@@ -1,0 +1,33 @@
+=== tc1-pfg-most-rc0501-121544  (taxa=240 it/s, SLO=25ms, executores=3) ===
+-- 1. reimplantando o boutique sob o perfil pfg-most --
+   online em 2 nos: {'pfg-aws-3': 10, 'pfg-aws-4': 1}
+-- 2. iniciando carga online por 720s --
+   aguardando 240s (aquecimento + linha de base isolada)...
+-- 3. submetendo o lote --
+   makespan=366.35s  executores em 2 nos
+-- 4. aguardando fim da janela --
+-- 5. analise por fase --
+   fase                 n     p50     p95     p99      >25      >50     >100     >200   falhas
+   -------------------------------------------------------------------------------------------
+   isolado          18599  6451.2  6619.8  6657.3  100.00%  100.00%  100.00%  100.00%     0.0%
+   colocado         59909  6425.4  6652.4  6721.0  100.00%  100.00%  100.00%  100.00%     0.0%
+   recuperacao      17787  6434.6  6602.6  6645.3  100.00%  100.00%  100.00%  100.00%     0.0%
+   JANELA_SLO       37465  6415.7  6632.9  6710.2  100.00%  100.00%  100.00%  100.00%     0.0%
+
+   SLO (janela fixa 240s a partir de lote+20s): violacao 100.00% -> VIOLA (limite 1%, limiar 25 ms)
+   [aquecimento] min=620.9 max=6796.5 ms
+   [isolado] min=6191.4 max=6694.9 ms
+   [colocado] min=6027.6 max=6843.5 ms
+   [recuperacao] min=1027.8 max=6691.3 ms
+   [JANELA_SLO] min=6065.3 max=6793.0 ms
+
+   degradacao do p99 sob colocacao: +1%
+-- uso medio por no DURANTE a colocacao --
+   no 2    0.89 CPU de 4  ####
+   no 3    3.87 CPU de 4  ###################
+   no 4    2.02 CPU de 4  ##########
+   no 5    0.02 CPU de 4  
+   cluster: 6.80 de 16 CPU (43%)  desequilibrio: 193.4x
+   reinicios de pods online na janela: 0
+-- metadados da fase colocada (colocacao, throttling, PSI, steal) --
+   ~/pfg/resultados/tc1-pfg-most-rc0501-121544.meta.json

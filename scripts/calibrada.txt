@@ -1,0 +1,12 @@
+# p95 do uso a 240 it/s x 1.2, arredondado para cima em 10m. Total 6.76 CPU
+adservice 160m
+cartservice 1040m
+checkoutservice 560m
+currencyservice 900m
+emailservice 170m
+frontend 1860m
+paymentservice 100m
+productcatalogservice 750m
+recommendationservice 930m
+redis-cart 80m
+shippingservice 210m

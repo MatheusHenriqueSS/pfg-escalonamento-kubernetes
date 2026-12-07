@@ -1,0 +1,12 @@
+NAME                                     READY   STATUS    RESTARTS   AGE   IP            NODE        NOMINATED NODE   READINESS GATES
+adservice-68cdf994c-grb72                1/1     Running   0          13m   10.244.1.51   pfg-aws-3   <none>           <none>
+cartservice-7b5db495bb-dhfrb             1/1     Running   0          13m   10.244.1.52   pfg-aws-3   <none>           <none>
+checkoutservice-5d6697db6c-fr29x         1/1     Running   0          13m   10.244.1.53   pfg-aws-3   <none>           <none>
+currencyservice-685d6b98ff-l7htr         1/1     Running   0          13m   10.244.1.54   pfg-aws-3   <none>           <none>
+emailservice-7b4bd54cbc-fzj5s            1/1     Running   0          13m   10.244.4.48   pfg-aws-2   <none>           <none>
+frontend-7874586b7c-x9s6f                1/1     Running   0          13m   10.244.2.55   pfg-aws-4   <none>           <none>
+paymentservice-78844c5b75-xpr28          1/1     Running   0          13m   10.244.3.62   pfg-aws-5   <none>           <none>
+productcatalogservice-5bcbb5cfdc-gcx9m   1/1     Running   0          13m   10.244.4.49   pfg-aws-2   <none>           <none>
+recommendationservice-88fd686bf-9d4n8    1/1     Running   0          13m   10.244.3.63   pfg-aws-5   <none>           <none>
+redis-cart-564c86c449-hdmgz              1/1     Running   0          13m   10.244.2.54   pfg-aws-4   <none>           <none>
+shippingservice-5749bf998c-fbsnv         1/1     Running   0          13m   10.244.1.55   pfg-aws-3   <none>           <none>

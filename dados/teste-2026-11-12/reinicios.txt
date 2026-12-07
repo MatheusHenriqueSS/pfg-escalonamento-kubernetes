@@ -1,0 +1,11 @@
+adservice pfg-aws-3 0 {}
+cartservice pfg-aws-2 0 {}
+checkoutservice pfg-aws-3 0 {}
+currencyservice pfg-aws-5 0 {}
+emailservice pfg-aws-4 0 {}
+frontend pfg-aws-5 4 {"terminated": {"containerID": "containerd://9e916c957941e356258bf8b67099cf7da3360504fe4f3ef930fdbf6aa7abf268", "exitCode": 137, "finishedAt": "2026-11-12T23:56:13Z", "reason": "OOMKilled", "startedAt": "2026-11-12T23:55:52Z"}}
+paymentservice pfg-aws-2 0 {}
+productcatalogservice pfg-aws-5 0 {}
+recommendationservice pfg-aws-3 0 {}
+redis-cart pfg-aws-2 0 {}
+shippingservice pfg-aws-4 0 {}

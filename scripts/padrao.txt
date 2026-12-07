@@ -1,0 +1,12 @@
+# requisicoes de CPU do manifest do Online Boutique (total 1,27 CPU)
+adservice 200m
+cartservice 200m
+checkoutservice 100m
+currencyservice 100m
+emailservice 100m
+frontend 100m
+paymentservice 100m
+productcatalogservice 100m
+recommendationservice 100m
+redis-cart 70m
+shippingservice 100m

@@ -1,0 +1,12 @@
+# dose-resposta: calibrada (240 it/s) x 0.25, arredondado para cima em 10m. Total 1.73 CPU
+adservice 40m
+cartservice 260m
+checkoutservice 140m
+currencyservice 230m
+emailservice 50m
+frontend 470m
+paymentservice 30m
+productcatalogservice 190m
+recommendationservice 240m
+redis-cart 20m
+shippingservice 60m

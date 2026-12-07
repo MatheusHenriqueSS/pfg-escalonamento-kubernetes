@@ -1,0 +1,99 @@
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: adservice, namespace: boutique}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: adservice}
+  updatePolicy: {updateMode: "InPlaceOrRecreate"}
+  resourcePolicy:
+    containerPolicies: [{containerName: "*", controlledResources: ["cpu"]}]
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: cartservice, namespace: boutique}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: cartservice}
+  updatePolicy: {updateMode: "InPlaceOrRecreate"}
+  resourcePolicy:
+    containerPolicies: [{containerName: "*", controlledResources: ["cpu"]}]
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: checkoutservice, namespace: boutique}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: checkoutservice}
+  updatePolicy: {updateMode: "InPlaceOrRecreate"}
+  resourcePolicy:
+    containerPolicies: [{containerName: "*", controlledResources: ["cpu"]}]
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: currencyservice, namespace: boutique}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: currencyservice}
+  updatePolicy: {updateMode: "InPlaceOrRecreate"}
+  resourcePolicy:
+    containerPolicies: [{containerName: "*", controlledResources: ["cpu"]}]
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: emailservice, namespace: boutique}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: emailservice}
+  updatePolicy: {updateMode: "InPlaceOrRecreate"}
+  resourcePolicy:
+    containerPolicies: [{containerName: "*", controlledResources: ["cpu"]}]
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: frontend, namespace: boutique}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: frontend}
+  updatePolicy: {updateMode: "InPlaceOrRecreate"}
+  resourcePolicy:
+    containerPolicies: [{containerName: "*", controlledResources: ["cpu"]}]
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: paymentservice, namespace: boutique}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: paymentservice}
+  updatePolicy: {updateMode: "InPlaceOrRecreate"}
+  resourcePolicy:
+    containerPolicies: [{containerName: "*", controlledResources: ["cpu"]}]
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: productcatalogservice, namespace: boutique}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: productcatalogservice}
+  updatePolicy: {updateMode: "InPlaceOrRecreate"}
+  resourcePolicy:
+    containerPolicies: [{containerName: "*", controlledResources: ["cpu"]}]
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: recommendationservice, namespace: boutique}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: recommendationservice}
+  updatePolicy: {updateMode: "InPlaceOrRecreate"}
+  resourcePolicy:
+    containerPolicies: [{containerName: "*", controlledResources: ["cpu"]}]
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: redis-cart, namespace: boutique}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: redis-cart}
+  updatePolicy: {updateMode: "InPlaceOrRecreate"}
+  resourcePolicy:
+    containerPolicies: [{containerName: "*", controlledResources: ["cpu"]}]
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata: {name: shippingservice, namespace: boutique}
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: shippingservice}
+  updatePolicy: {updateMode: "InPlaceOrRecreate"}
+  resourcePolicy:
+    containerPolicies: [{containerName: "*", controlledResources: ["cpu"]}]

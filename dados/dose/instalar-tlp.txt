@@ -1,0 +1,20 @@
+prometheusrule.monitoring.coreos.com/pfg-tlp unchanged
+configmap/pfg-tlp-config unchanged
+deployment.apps/pfg-tlp-scheduler unchanged
+Waiting for deployment "pfg-tlp-scheduler" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "pfg-tlp-scheduler" rollout to finish: 1 old replicas are pending termination...
+deployment "pfg-tlp-scheduler" successfully rolled out
+== 1. serie instance:node_cpu:ratio por no (espera a regra rodar)
+   pfg-aws-5 0.02
+   pfg-aws-2 0.02
+   pfg-aws-1 0.05
+   pfg-aws-4 0.117
+   pfg-aws-3 0.124
+== 2. pod de teste com schedulerName pfg-tlp, ate a pontuacao usar a metrica
+tlp-teste   1/1   Running   0     4s    10.244.1.135   pfg-aws-3   <none>   <none>
+   "pfg-aws-2" cpuUtilMillis=1086.4032083333332 cpuCapMillis=4000
+   "pfg-aws-3" cpuUtilMillis=1477.2661777777782 cpuCapMillis=4000
+   "pfg-aws-4" cpuUtilMillis=1448.5439722222227 cpuCapMillis=4000
+   "pfg-aws-5" cpuUtilMillis=1509.2625416666667 cpuCapMillis=4000
+   "pfg-aws-2" penalisedScore=4
+== pfg-tlp pronto
