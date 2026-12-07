@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Liga o cluster, confere a chave de desligamento, pausa os alarmes de ociosidade e lanca a
 # bateria no pfg1. Depois acompanha: copia os resultados a cada minuto para ~/pfg-aws/dados/<nome>.
-# A bateria desliga o cluster sozinha no fim (trap em bateria.sh); se o Mac dormir, ela segue.
+# A bateria desliga o cluster sozinha no fim (trap em bateria.sh); se o computador do operador dormir, ela segue.
 # Uso: rodar-bateria.sh <nome> <reps> <semente> [politicas] [definicoes]
 #   HORAS=10 rodar-bateria.sh ...: para de comecar rodadas apos 10 h; rodar de novo com o mesmo
 #   nome continua a mesma ordem sorteada, pulando as rodadas ja feitas.
-#   ex.: rodar-bateria.sh validacao 2 20261113
+#   ex.: rodar-bateria.sh fatorial 10 20261126
 set -uo pipefail
 source "$HOME/pfg-aws/comum.sh"
 NOME=${1:?nome}; REPS=${2:?reps}; SEMENTE=${3:?semente}; POL=${4:-}; DEF=${5:-}

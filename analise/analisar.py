@@ -10,7 +10,7 @@ Le as rodadas de ~/pfg-aws/dados/{fatorial,etapa2,dose} e grava em ~/pfg-aws/ana
   fig2-fronteira.pdf nos usados x proporcao de rodadas que violam, uma marca por celula
   fig3-dose.pdf      proporcao de rodadas que violam x fator da requisicao sobre o calibrado
 
-Decisoes (PFG-log, decisoes de 04/11, 26/11 e 29/11):
+Decisoes:
   violacao de uma rodada: mais de 1% dos checkouts acima de 25 ms (ou com falha) na janela fixa
   proporcao de rodadas que violam: intervalo de Wilson de 95%
   mediana da fracao e do p99: intervalo de bootstrap percentil, 10.000 reamostras, semente fixa
@@ -49,7 +49,7 @@ def ler_rodadas():
             t = open(f).read()
             jan, iso = linha_fase(t, "JANELA_SLO"), linha_fase(t, "isolado")
             v = re.search(r"violacao ([\d.]+)% -> (CUMPRE|VIOLA)", t)
-            if not (jan and v): continue          # rodada sem resultado (nao chegou ao Mac)
+            if not (jan and v): continue          # rodada sem resultado (arquivo incompleto)
             tag = re.search(r"=== (tc1-\S+)", t).group(1)
             d = os.path.dirname(f)
             nos = nos_online = None
@@ -222,7 +222,7 @@ def main():
     grava_csv("rodadas.csv", rod)
     fat = [x for x in rod if x["bateria"] in ("fatorial", "etapa2")]
     dose = [x for x in rod if x["bateria"] == "dose"]
-    grao = [x for x in rod if x["bateria"] == "grao"]   # 6 executores de 500m (04/12)
+    grao = [x for x in rod if x["bateria"] == "grao"]   # 6 executores de 500m
     cel_fat = celulas(fat, NIVEIS)
     cel_dose = celulas(dose, ["c025", "c050", "c075"])
     cel_grao = celulas(grao, ["calibrada", "super"])

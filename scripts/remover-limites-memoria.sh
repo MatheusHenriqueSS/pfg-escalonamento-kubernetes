@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Remove os limites de MEMORIA do Online Boutique, mantendo as requisicoes (A23, decisao de 12/11).
+# Remove os limites de MEMORIA do Online Boutique, mantendo as requisicoes.
 # Mesma justificativa da remocao dos limites de CPU: a 310 it/s o frontend passava de 128 MiB
 # sob o lote e era OOMKilled, e o resultado media o limite, nao a politica.
 # Roda no pfg1. O patch fica no Deployment, entao vale para todas as rodadas seguintes.

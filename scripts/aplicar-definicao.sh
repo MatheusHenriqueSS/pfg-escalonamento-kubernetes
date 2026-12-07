@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Aplica um nivel da definicao das requisicoes ao online: ~/pfg/definicoes/<nivel>.txt ("servico cpu").
-# Uso no pfg1: bash aplicar-definicao.sh calibrada
+# Uso no control-plane: bash aplicar-definicao.sh calibrada
 set -uo pipefail
 ARQ=~/pfg/definicoes/${1:?nivel}.txt
 [ -f "$ARQ" ] || { echo "falta $ARQ"; exit 1; }

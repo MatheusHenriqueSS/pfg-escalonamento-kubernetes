@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Conserto 3/4: recalibra as requisicoes de CPU do online pelo p95 da serie temporal do uso,
-# no ponto de operacao (240 it/s desde 16/11), com o online isolado (sem lote). Roda no pfg1.
+# Calibra as requisicoes de CPU do online pelo p95 da serie temporal do uso,
+# na taxa de carga do experimento (240 it/s), com o online isolado (sem lote). Roda no pfg1.
 # Saida: ~/pfg/definicoes/calibrada.txt ("servico cpu") e um relatorio com a conta.
 #   requisicao = p95 do uso (janelas de 1 min, amostra a cada 15 s) x 1,2, arredondado para cima em 10m
 set -uo pipefail

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Conserto 6, parte 3: poe o VPA no estado salvo pelo treino antes de cada rodada do nivel vpa.
+# Poe o VPA no estado salvo pelo treino antes de cada rodada do nivel vpa.
 # Roda no pfg1, chamado por aplicar_definicao (bateria.sh). Depois dele o piloto recria os pods,
 # e o admission controller do VPA aplica a recomendacao na criacao; durante a rodada o updater
 # ajusta in-place quando a requisicao sai da faixa recomendada.

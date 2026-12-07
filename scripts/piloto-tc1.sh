@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# TC-1: colocacao de carga online e lote sob uma politica de escalonamento.
+# Uma rodada: carga online e lote no mesmo cluster, sob uma politica de escalonamento.
 #   bash piloto-tc1.sh <perfil> [repeticao]
 # Janela de 720s:  0-120 aquecimento | 120-240 online isolado | 240 submete lote
 #                  lote roda ~370s com 3 executores (AWS) | resto = recuperacao
-# Aquecimento de 120s (era 60): os pods sao reimplantados em toda rodada e saem frios (A24).
+# Aquecimento de 120 s: os pods sao reimplantados em toda rodada e saem frios.
 set -uo pipefail
 CP=pfg1; PERFIL="${1:?informe o perfil: pfg-least|pfg-most|pfg-rtcr}"; REP="${2:-1}"
-EXECS="${3:-${EXECS:-3}}"          # intensidade do lote (AWS, 16/11: 3; o IC usava 4)
-# tamanho de cada executor (04/12: 6 x 500m testa se a fragmentacao explica a H1; padrao 1 CPU)
+EXECS="${3:-${EXECS:-3}}"          # executores do lote
+# tamanho de cada executor (padrao 1 CPU; 0,5 CPU no lote de grao fino)
 EXEC_CPU="${EXEC_CPU:-1}"; EXEC_MEM="${EXEC_MEM:-1500m}"
-# AWS, 16/11: ponto de operacao 240 it/s (era 310, A29 e A30); SLO <=1% dos checkouts acima de 25 ms (PFG-log, decisoes)
+# taxa de carga 240 it/s; SLO: no maximo 1% dos checkouts acima de 25 ms
 TAXA="${TAXA:-240}"; LINHAS="${LINHAS:-3000000000}"; SLO_MS="${SLO_MS:-25}"
 JFIX_INI=20; JFIX_DUR=240   # janela fixa do SLO: 240 s, iniciada 20 s apos a submissao do lote
 JANELA=720; T_LOTE=240; AQUEC=120
-# Rodando no proprio control-plane, os comandos sao locais: queda de rede do Mac nao derruba a rodada.
+# Rodando no proprio control-plane, os comandos sao locais: uma queda de rede do computador do operador nao derruba a rodada.
 if [ "$(hostname)" = pfg-aws-1 ]; then S(){ shift; bash -c "$1"; }; else S(){ ssh -o LogLevel=ERROR "$@"; }; fi
 TAG="tc1-$PERFIL-r$REP-$(date +%H%M%S)"
 echo "=== $TAG  (taxa=$TAXA it/s, SLO=${SLO_MS}ms, executores=$EXECS x ${EXEC_CPU} CPU, ${EXEC_MEM}) ==="
@@ -27,7 +27,7 @@ S $CP "for d in \$(kubectl -n boutique get deploy -o name); do
   kubectl -n boutique patch \$d -p '{\"spec\":{\"template\":{\"spec\":{\"schedulerName\":\"$PERFIL\"}}}}' >/dev/null
 done
 # Zera e recria em vez de rollout restart: na rolagem os pods antigos seguram as requisicoes,
-# o cluster parece cheio e o MostAllocated espalha o online (A31). Guarda as replicas de cada
+# o cluster parece cheio e o MostAllocated espalha o online. Guarda as replicas de cada
 # deploy para nao ligar o loadgenerator, que fica em 0.
 REPL=\$(kubectl -n boutique get deploy -o jsonpath='{range .items[*]}{.metadata.name}={.spec.replicas} {end}')
 kubectl -n boutique scale deploy --all --replicas=0 >/dev/null
@@ -85,7 +85,7 @@ S $CP "AQ=$AQUEC T0=$T0 LI=$LOTE_INI LF=$LOTE_FIM SLO=$SLO_MS JI=$JFIX_INI JD=$J
 import csv,sys,os,statistics as st
 AQ,T0,LI,LF,SLO,JI,JD = (int(os.environ[k]) for k in ("AQ","T0","LI","LF","SLO","JI","JD"))
 LIMIARES=(25,50,100,200)
-# Violacao = falhou OU passou do limiar (conserto 1). Falha = duracao <= 0: o boutique.js
+# Violacao = falhou OU passou do limiar. Falha = duracao <= 0: o boutique.js
 # grava -1 quando o checkout volta com status >= 400 ou 0, e o k6 grava 0 em erro de conexao.
 viola=lambda x,t: x<=0 or x>t
 fases={"aquecimento":[], "isolado":[], "colocado":[], "recuperacao":[]}

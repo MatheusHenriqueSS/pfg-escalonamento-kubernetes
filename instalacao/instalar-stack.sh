@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prometheus + Online Boutique + perfis de escalonador. Roda do Mac.
+# Prometheus + Online Boutique + perfis de escalonador. Roda no computador do operador.
 set -uo pipefail
 CP=pfg1
 S(){ ssh -o LogLevel=ERROR "$@"; }

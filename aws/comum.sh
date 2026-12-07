@@ -12,7 +12,7 @@ gerar_ssh_config(){
   while read -r NOME ID; do
     IP=$(aws ec2 describe-instances --instance-ids "$ID" \
           --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
-    # pfgN tambem, para os scripts do pacote rodarem sem edicao via ~/pfg-aws/bin/ssh
+    # pfgN tambem: e o nome que os scripts de instalacao/ usam
     printf 'Host aws%s pfg%s\n  HostName %s\n  User ubuntu\n  IdentityFile %s\n  StrictHostKeyChecking accept-new\n  ServerAliveInterval 15\n  ServerAliveCountMax 4\n  UserKnownHostsFile %s/known_hosts\n\n' \
       "${NOME#pfg}" "${NOME#pfg}" "$IP" "$CHAVE" "$DIR" >> "$SSHCFG"
   done < "$DIR/instancias.txt"
@@ -20,7 +20,7 @@ gerar_ssh_config(){
   : > "$DIR/known_hosts"
 }
 
-# O IP de casa e dinamico: troca a regra de SSH do grupo pfg-cluster para o IP atual.
+# O IP do operador pode mudar: troca a regra de SSH do grupo pfg-cluster para o IP atual.
 atualizar_meu_ip(){
   local SG NOVO VELHOS
   SG=$(aws ec2 describe-security-groups --group-names pfg-cluster --query 'SecurityGroups[0].GroupId' --output text)
@@ -38,8 +38,8 @@ atualizar_meu_ip(){
 # Envia a versao atual dos scripts para o pfg1 (~/pfg e /tmp). Evita rodar copia antiga.
 enviar_scripts(){
   /usr/bin/ssh -F "$SSHCFG" -o LogLevel=ERROR aws1 'mkdir -p ~/pfg/resultados ~/pfg/definicoes'
-  /usr/bin/scp -F "$SSHCFG" -q "$DIR"/scripts/{piloto-tc1.sh,bateria.sh,metadados.py,boutique.js,cpu-fora-dos-pods.py,remover-limites-memoria.sh,calibrar-p95.sh,aplicar-definicao.sh,instalar-tlp.sh,instalar-vpa.sh,treinar-vpa.sh,restaurar-vpa.sh} \
-      "$DIR/amostrador.py" aws1:pfg/
+  /usr/bin/scp -F "$SSHCFG" -q "$DIR"/scripts/{piloto-tc1.sh,bateria.sh,metadados.py,boutique.js,remover-limites-memoria.sh,calibrar-p95.sh,aplicar-definicao.sh,instalar-tlp.sh,instalar-vpa.sh,treinar-vpa.sh,restaurar-vpa.sh} \
+      "$DIR"/scripts/amostrador.py aws1:pfg/
   /usr/bin/scp -F "$SSHCFG" -q "$DIR"/scripts/{padrao,calibrada,super,c025,c050,c075}.txt aws1:pfg/definicoes/
   /usr/bin/ssh -F "$SSHCFG" -o LogLevel=ERROR aws1 'cp ~/pfg/amostrador.py ~/pfg/boutique.js /tmp/'
   instalar_chave_interna
@@ -62,7 +62,7 @@ instalar_chave_interna(){
 }
 
 # Espera um processo terminar no pfg1. O padrao entre colchetes ([b]ash) evita que o pgrep
-# encontre o proprio comando de verificacao, o que fazia a espera nunca acabar (12/11).
+# encontre o proprio comando de verificacao, o que faria a espera nunca acabar.
 esperar_no_pfg1(){ until /usr/bin/ssh -F "$SSHCFG" -o LogLevel=ERROR -o ConnectTimeout=10 aws1 \
                      "! pgrep -f '[${1:0:1}]${1:1}' >/dev/null" 2>/dev/null; do sleep 30; done; }
 

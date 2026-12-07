@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Instala Kubernetes nos 5 nos: pfg1 = control-plane, pfg2..5 = workers.
-# Roda a partir do Mac. Exige o mestre do jump aberto (ssh -fN icjump2).
+# Roda no computador do operador, com SSH para pfg1..pfg5 (ver aws/comum.sh).
 set -uo pipefail
 CP=pfg1; WORKERS="pfg2 pfg3 pfg4 pfg5"; TODOS="$CP $WORKERS"
 POD_CIDR=10.244.0.0/16

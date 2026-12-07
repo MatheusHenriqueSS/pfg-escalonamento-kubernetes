@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Liga o cluster, roda UMA rodada do piloto no pfg1, salva tudo no Mac e desliga.
+# Liga o cluster, roda UMA rodada do piloto no pfg1, salva tudo no computador do operador e desliga.
 # Uso: rodada-teste.sh <nome> <perfil> [comando de preparo no pfg1]
 set -uo pipefail
 source "$HOME/pfg-aws/comum.sh"
@@ -9,8 +9,8 @@ trap '"$DIR/desligar-cluster.sh"' EXIT          # desliga mesmo se algo falhar n
 "$DIR/ligar-cluster.sh" | tail -3 || { echo "cluster nao ligou, rodada abortada"; exit 1; }
 $R 'kubectl wait --for=condition=Ready node --all --timeout=300s >/dev/null
     kubectl -n boutique wait --for=condition=available deploy --all --timeout=420s >/dev/null && echo "cluster pronto"'
-# Preparo desacoplado no pfg1: uma queda de rede do Mac nao mata um treino de 30 min (25/11).
-# O Mac so consulta o arquivo de status, tentando de novo ate o preparo terminar.
+# Preparo desacoplado no pfg1: uma queda de rede do computador do operador nao mata um treino de 30 min.
+# O operador so consulta o arquivo de status, tentando de novo ate o preparo terminar.
 echo "== preparo: $PREPARO"
 $R "cd ~/pfg && rm -f /tmp/preparo.fim && (nohup bash -c '$PREPARO; echo \$? > /tmp/preparo.fim' > resultados/$NOME-preparo.txt 2>&1 < /dev/null &)"
 T=0   # no maximo 90 min; depois disso desliga (trap) em vez de ficar ligado esperando

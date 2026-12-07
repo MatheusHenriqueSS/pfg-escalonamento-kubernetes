@@ -7,12 +7,12 @@ source "$HOME/pfg-aws/comum.sh"
 NOME=${1:?nome}
 LOCAL=$DIR/dados/$NOME; mkdir -p "$LOCAL"
 VISTAS=0
-# O log acumula as partes da bateria: so conta um "desligando" que apareca depois de agora (26/11).
+# O log acumula as partes da bateria: so conta um "desligando" que apareca depois de agora.
 DESL0=$(grep -c '^desligando o cluster' "$LOCAL/bateria.log" 2>/dev/null || true); DESL0=${DESL0:-0}
 PFG1=$(awk '$1=="pfg1"{print $2}' "$DIR/instancias.txt")
 estado(){ aws ec2 describe-instances --instance-ids "$PFG1" --query 'Reservations[0].Instances[0].State.Name' --output text 2>/dev/null; }
 # So encerra quando a AWS responder que o pfg1 esta parando ou parado. Uma consulta que falha
-# volta vazia e nao conta (25/11: uma falha assim encerrou o acompanhamento e reativou os alarmes).
+# volta vazia e nao conta.
 while :; do
   case "$(estado)" in stopping|stopped) break ;; esac
   /usr/bin/rsync -az -e "/usr/bin/ssh -F $SSHCFG -o LogLevel=ERROR" "aws1:pfg/resultados/$NOME/" "$LOCAL/" 2>/dev/null

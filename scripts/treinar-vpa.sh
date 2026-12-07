@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Conserto 6, parte 2: treina o VPA UMA vez e salva o estado, para todas as rodadas do nivel vpa
+# Treina o VPA UMA vez e salva o estado, para todas as rodadas do nivel vpa
 # partirem do mesmo historico (sem herdar o aprendizado umas das outras). Roda no pfg1.
 # Saida: ~/pfg/definicoes/vpa-checkpoints.json (estado do recommender), vpa-objetos.yaml e um relatorio com as
 # recomendacoes por servico.
 # Decisoes:
-# - Treino com o online isolado no ponto de operacao, como a calibragem (mesma regra, A28).
+# - Treino com o online isolado no ponto de operacao, como a calibragem.
 # - Requisicoes do nivel calibrado durante o treino: o uso nao depende da requisicao (sem limites
 #   de CPU), mas a colocacao depende, e o calibrado e o nivel que nao satura nenhum no.
 # - So CPU (controlledResources): a memoria fica igual em todos os niveis.

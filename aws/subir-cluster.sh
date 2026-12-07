@@ -6,13 +6,13 @@
 # Custo a partir do passo 4: ~US$ 1,05/h com as 5 ligadas (+ ~US$ 0,50/dia de disco).
 set -euo pipefail
 source "$HOME/pfg-aws/comum.sh"
-CONTA=<ID_DA_CONTA_AWS>
-EMAIL=<EMAIL_DOS_ALERTAS>
+CONTA="SEU_ID_DE_CONTA_AWS"
+EMAIL="SEU_EMAIL_PARA_ALERTAS"
 MEU_IP=$(curl -s https://checkip.amazonaws.com)/32
 AMI=ami-096d6538c463eb1db            # Ubuntu 24.04 LTS (Canonical), 2026-11-08
 TIPO=c7a.xlarge                       # 4 vCPU = 4 nucleos fisicos (sem SMT), 8 GiB
-SUBNET=<SUBNET_ID>       # us-east-2a: as 5 na mesma zona, trafego interno gratis
-VPC=<VPC_ID>
+SUBNET="SUA_SUBNET"       # us-east-2a: as 5 na mesma zona, trafego interno gratis
+VPC="SUA_VPC"
 
 if [ -s "$DIR/instancias.txt" ]; then
   echo "ja existe um cluster em $DIR/instancias.txt; nao vou criar outro."; exit 1
@@ -83,7 +83,7 @@ aws budgets create-budget-action --account-id $CONTA --budget-name pfg-limite-10
   --execution-role-arn $ROLE_ARN --approval-model AUTOMATIC \
   --subscribers SubscriptionType=EMAIL,Address=$EMAIL --query ActionId --output text
 
-echo "== 7. atalhos SSH aws1..aws5 em $SSHCFG (nao mexe no ~/.ssh/config do IC)"
+echo "== 7. atalhos SSH aws1..aws5 em $SSHCFG (nao mexe no ~/.ssh/config)"
 gerar_ssh_config
 grep -E '^Host|HostName' "$SSHCFG" | paste - - | awk '{print "  "$2, $4}'
 echo "pronto. teste: ssh -F $SSHCFG aws1 hostname"

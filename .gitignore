@@ -4,3 +4,31 @@ __pycache__/
 .DS_Store
 analise/saida/
 verificacao/verificacao.txt
+
+# mantidos so localmente: nao sustentam afirmacoes do relatorio final
+dados/teste-most-240-3e/
+dados/teste-most-240-3e-v2/
+dados/teste-sem-limite-mem/
+dados/teste-tlp-240-3e/
+dados/validacao/
+dados/check-2026-11-11.txt
+dados/cpu-fora-dos-pods-310-2026-11-12.txt
+dados/diagnostico-400-2026-11-12.txt
+dados/diagnostico-450-2026-11-12.txt
+dados/homogeneidade-2026-11-11.txt
+dados/teste-calibrada-240/calibrada.txt
+dados/teste-calibrada-240/calibragem-2026-11-16-0132.txt
+dados/teste-calibrada-240/padrao.txt
+dados/teste-calibrada/padrao.txt
+dados/teste-piloto-2026-11-12-2036.txt
+dados/teste-vpa-240-3e/calibrada.txt
+dados/teste-vpa-240-3e/calibragem-2026-11-16-0132.txt
+dados/teste-vpa-240-3e/calibragem-2026-11-16-0307.txt
+dados/teste-vpa-240-3e/padrao.txt
+dados/teste-vpa-240-3e/super.txt
+dados/varredura-2026-11-11.txt
+scripts/cpu-fora-dos-pods.py
+
+# notas de trabalho do relatorio, mantidas so localmente
+verificacao/descobertas.md
+verificacao/glossario.md

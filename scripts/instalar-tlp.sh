@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Conserto 5: perfil pfg-tlp (TargetLoadPacking, do Trimaran) num escalonador separado.
+# Perfil pfg-tlp (TargetLoadPacking, do Trimaran) num escalonador separado.
 # Roda no pfg1. O pfg-scheduler (pfg-least, pfg-most) nao muda: imagem e configuracao ficam iguais.
 #
 # Decisoes:
 # - Imagem do scheduler-plugins v0.35.7 (Kubernetes 1.35). O cluster esta em 1.37: dois minors de
-#   diferenca, fora da politica de versoes (o kube-scheduler pode ficar um minor atras). Este script
-#   e o teste de que funciona; se falhar, a alternativa e o cluster em 1.35.
+#   diferenca, fora da politica de versoes (o kube-scheduler pode ficar um minor atras). Funciona,
+#   desde que a primeira coleta de metrica termine; o fim deste script espera por ela.
 # - Mesmos plugins desativados que os outros perfis. A unica troca e a pontuacao: sai o
 #   NodeResourcesFit (que continua como filtro), entra o TargetLoadPacking.
 # - O load-watcher embutido le do Prometheus a serie instance:node_cpu:ratio com instance igual ao
 #   NOME do no. No kube-prometheus-stack o instance e IP:porta, entao a regra abaixo cria a serie
 #   com o nome do no (via node_uname_info).
-# - targetUtilization 40 e defaultRequestsMultiplier 1: valores do exemplo do projeto. Decidir.
+# - targetUtilization 40 e defaultRequestsMultiplier 1: valores do exemplo do projeto.
 set -uo pipefail
 IMG=registry.k8s.io/scheduler-plugins/kube-scheduler:v0.35.7
 PROM=http://prom-kube-prometheus-stack-prometheus.monitoring.svc:9090
@@ -88,7 +88,7 @@ echo "$R" | python3 -c "import json,sys; [print('  ',r['metric']['instance'],rou
 
 echo "== 2. pod de teste com schedulerName pfg-tlp, ate a pontuacao usar a metrica"
 # O load-watcher coleta ao subir e depois a cada minuto. Se a regra acima e nova, a primeira coleta
-# vem vazia e o plugin pontua todos os nos com o minimo (25/11). Espera ate ele achar a metrica.
+# vem vazia e o plugin pontua todos os nos com o minimo. Espera ate ele achar a metrica.
 OK=0
 for i in $(seq 8); do
   kubectl delete pod tlp-teste --ignore-not-found >/dev/null

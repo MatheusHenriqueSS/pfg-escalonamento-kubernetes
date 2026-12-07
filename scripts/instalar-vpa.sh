@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Conserto 6, parte 1: metrics-server e VPA 1.8.1 (InPlaceOrRecreate e GA desde a 1.6). Roda no pfg1.
+# metrics-server e VPA 1.8.1 (InPlaceOrRecreate e GA desde a 1.6). Roda no pfg1.
 # Decisoes:
 # - metrics-server com --kubelet-insecure-tls: os certificados do kubelet no kubeadm sao autoassinados.
 # - updater com --min-replicas=1: o padrao (2) nunca atualiza deployments de uma replica, que sao

@@ -1,4 +1,4 @@
-# Metadados de uma rodada do TC-1 (conserto 8): colocacao, throttling, PSI e steal.
+# Metadados de uma rodada: colocacao, throttling, PSI e steal.
 # Roda no pfg1 logo depois do piloto. Consulta o Prometheus na janela [INI, FIM] da rodada.
 # Uso: PROM=<ip> TAG=<tag> INI=<epoch> FIM=<epoch> python3 metadados.py > <tag>.meta.json
 import json, os, subprocess, urllib.parse, urllib.request
@@ -42,7 +42,7 @@ meta = {
         f'sum by (namespace, pod) (rate(container_cpu_cfs_throttled_periods_total{{container!=""}}[{DUR}s])) / '
         f'sum by (namespace, pod) (rate(container_cpu_cfs_periods_total{{container!=""}}[{DUR}s]))'),
         lambda m: f'{m.get("namespace")}/{m.get("pod")}'),
-    # memoria (A23): pico do working set por servico na janela, e limite declarado
+    # memoria: pico do working set por servico na janela, e limite declarado
     "memoria_pico_mib_servico": {k: round(v / 2**20, 1) for k, v in serie(q(
         f'max by (pod) (max_over_time(container_memory_working_set_bytes{{namespace="boutique",container!=""}}[{DUR}s]))'),
         lambda m: m.get("pod", "?").rsplit("-", 2)[0]).items()},

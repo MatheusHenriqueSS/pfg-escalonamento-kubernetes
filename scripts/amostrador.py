@@ -1,10 +1,9 @@
-# Amostrador usado pelo piloto-tc1.sh. Reescrito em 11/11/2026 para o cluster da AWS:
-# o original so existia em /tmp no pfg1 do IC e nao estava no pacote.
+# Amostrador usado pelo piloto-tc1.sh.
 #
 # Enquanto o k6 roda, a cada 10 s grava:
 #   /tmp/$TAG.nodes  "epoch 1=<cpu> 2=<cpu> ... 5=<cpu>"  uso de CPU por no (nucleos, rate de 30 s)
 #   /tmp/$TAG.execs  um nome de no por linha, para cada executor do Spark em execucao
-# O numero do no e o ultimo digito do nome (pfg-aws-3 -> 3), como no formato do IC.
+# O numero do no e o ultimo digito do nome (pfg-aws-3 -> 3).
 # Variaveis: PROM (IP do Prometheus), TAG (rotulo pfg-tag da rodada).
 import json, os, re, subprocess, time, urllib.parse, urllib.request
 
